@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Broken Ladder | Dr. Akanksha Gupta</title>
+<meta name="description" content="A people strategy case study: how I would rebuild the talent pipeline in an AI-first Indian IT firm that cut both entry-level and mid-career roles, with a mid-career and gender lens.">
+<meta property="og:title" content="The Broken Ladder: Rebuilding the Talent Pipeline in an AI-First Indian IT Firm">
+<meta property="og:description" content="If AI does the junior work, where will your future leaders come from? A proposal for rebuilding the career ladder without reversing the move to AI.">
+<meta property="og:image" content="https://akanksha-gupta-07.github.io/projects/broken-ladder/assets/roadmap.png">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>">
+<meta name="theme-color" content="#0e3b43">
+<style>
+  :root {
+    --ink: #11262b;
+    --quiet: #55696d;
+    --line: #cddad8;
+    --paper: #f3f7f6;
+    --card: #ffffff;
+    --accent: #0b6e6e;
+    --accent-soft: #d6efe9;
+    --signal: #e0572f;
+    --hero-bg: #0e3b43;
+    --hero-ink: #f2faf8;
+    --hero-muted: #a9cdc9;
+    --serif: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --sans: "Instrument Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.65; }
+  a { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .masthead { background: var(--hero-bg); color: var(--hero-ink); }
+  nav.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 18px 0; font-size: 15px; }
+  nav.top a { text-decoration: none; color: var(--hero-muted); }
+  nav.top a:hover { color: var(--hero-ink); }
+  nav.top .brand { font: 700 17px var(--serif); color: var(--hero-ink); }
+
+  header.hero { padding: 36px 0 56px; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--hero-muted); margin: 0 0 12px; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(34px, 6vw, 56px); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 18px; }
+  .lede { font-size: 20px; color: var(--hero-muted); margin: 0 0 24px; max-width: 680px; }
+  .meta { font-size: 14px; color: var(--hero-muted); margin-bottom: 28px; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 12px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; text-decoration: none; border: 2px solid transparent; transition: transform .15s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--signal); color: #fff; }
+  .btn.ghost { border-color: rgba(242,250,248,.4); color: var(--hero-ink); }
+  #report .btn.ghost { border-color: var(--accent); color: var(--accent); }
+
+  section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: 32px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 16px; }
+  h3 { font-size: 18px; margin: 0 0 6px; }
+  p { margin: 0 0 16px; }
+  .muted { color: var(--quiet); }
+  .small { font-size: 14px; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .stat .num { font-family: var(--serif); font-size: 38px; font-weight: 600; line-height: 1; color: var(--accent); margin-bottom: 10px; }
+  .stat p { font-size: 15px; margin: 0; }
+  .stat .src { display: block; font-size: 12.5px; color: var(--quiet); margin-top: 8px; }
+
+  blockquote.story { margin: 0 0 20px; padding: 20px 24px; background: var(--card); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; font-family: var(--sans); font-style: italic; font-size: 19px; line-height: 1.55; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+  figcaption { font-size: 13.5px; color: var(--quiet); margin-top: 8px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card .tag { font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+  .card p { font-size: 15px; margin: 6px 0 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f3f2ee; font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+
+  ol.steps, ul.clean { padding-left: 20px; }
+  ol.steps li, ul.clean li { margin-bottom: 8px; }
+  .callout { background: var(--accent-soft); border-radius: 12px; padding: 20px 24px; }
+  .callout p:last-child { margin: 0; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skills span { font-size: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; }
+  footer { padding: 40px 0 60px; font-size: 14px; color: var(--quiet); }
+  .refs li { font-size: 14px; margin-bottom: 6px; }
+
+  blockquote.say { margin: 0 0 20px; padding: 18px 22px; background: var(--card); border-left: 3px solid var(--signal); border-radius: 0 10px 10px 0; font-size: 17px; }
+  .note { font-size: 14px; color: var(--quiet); }
+  .tablewrap { overflow-x: auto; }
+  @media (max-width: 680px) {
+    body { font-size: 16px; }
+    .stats { grid-template-columns: 1fr; }
+    section { padding: 36px 0; }
+    th, td { padding: 10px; }
+  }
+</style>
+<body>
+<div class="masthead">
+<div class="wrap">
+  <nav class="top">
+    <a class="brand" href="../../">Dr. Akanksha Gupta</a>
+    <span><a href="../../">&larr; Portfolio</a> &nbsp;·&nbsp; <a href="#sources">Sources</a></span>
+  </nav>
+
+  <header class="hero">
+    <p class="eyebrow">Case study · People strategy &amp; organizational development</p>
+    <h1>The Broken Ladder: Rebuilding the Talent Pipeline in an AI-First Indian IT Firm</h1>
+    <p class="lede" style="color:var(--hero-ink);font-weight:500;margin-bottom:12px">A People Strategy Case Study on Workforce Design, Mid-Career Talent and the Gender Pipeline</p>
+    <p class="lede">Cutting the bottom and the middle of the career ladder at the same time saves money in year one and drains the leadership pipeline by year three. A proposal for how I would rebuild it without reversing the move to AI.</p>
+    <p class="meta">Dr. Akanksha Gupta · November 2026 · Scenario-based proposal with secondary research</p>
+    <div class="buttons">
+      <a class="btn primary" href="#diagnosis">Read the diagnosis</a>
+      <a class="btn ghost" href="#moves">Jump to the five moves</a>
+    </div>
+  </header>
+</div>
+</div>
+<div class="wrap">
+
+  <section id="situation">
+    <h2>The situation</h2>
+    <p class="muted small">This is a proposal, not a record of work done. Veltrix and its figures are hypothetical; the industry data is real and cited.</p>
+    <p>Indian IT is shrinking the bottom and the middle of its workforce pyramid at the same time. The talent model that trained the country's engineers for 30 years is being redesigned.</p>
+    <div class="stats">
+      <div class="stat"><div class="num">&minus;80%</div><p>IT fresher hiring, from about 600,000 in FY22 to about 120,000 in FY25.</p><span class="src">Xpheno via Business Today</span></div>
+      <div class="stat"><div class="num">12,200</div><p>exits announced by TCS, mainly in middle and senior grades. The company cites skill mismatch, not AI.</p><span class="src">Reuters</span></div>
+      <div class="stat"><div class="num">32% &rarr; 18%</div><p>Women's share falls from individual contributors to mid-management in corporate India.</p><span class="src">Women at Work 2026</span></div>
+    </div>
+    <p style="margin-top:24px">The debate is open: some firms are cutting junior roles, others, such as IBM, are expanding them and redesigning them for AI. This case study takes no side on AI itself. It asks a narrower question: <strong>when a firm removes rungs, who rebuilds the ladder?</strong></p>
+    <h3 style="margin-top:24px">The company</h3>
+    <p>Veltrix is a fictional IT services firm of about 9,000 people, with delivery centres in Pune and Bengaluru and mostly US and European clients. In early 2025 a new CEO went "AI-first":</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Move</th><th>Before</th><th>After</th></tr></thead>
+      <tbody>
+        <tr><td>Campus intake</td><td>About 1,200 freshers a year</td><td>About 300, a third on contracts</td></tr>
+        <tr><td>Team-lead layer</td><td>Team leads managing about 8 people each</td><td>Layer removed; managers now lead 20 to 25</td></tr>
+        <tr><td>Mid-career band (8 to 15 years)</td><td>Delivery managers, senior testers, project coordinators</td><td>About 1,200 exited as "skill mismatch"</td></tr>
+        <tr><td>AI tooling</td><td>Pilots</td><td>Copilots across delivery, with productivity targets</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:20px"><strong>Year one looked like a win.</strong> Margin rose and the board approved. Nothing in the quarterly dashboard measured what the firm had stopped building: future managers. Eighteen months later, the CHRO asks me, as a people strategy consultant, for a diagnosis and a plan to take to the board.</p>
+  </section>
+
+  <section id="symptoms">
+    <h2>Eighteen months later</h2>
+    <p>The work did not disappear. It moved upward, onto fewer and more tired people (illustrative figures):</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Signal</th><th>What is happening</th></tr></thead>
+      <tbody>
+        <tr><td>Manager overload</td><td>Managers spend most of their week reviewing AI output and doing junior tasks; coaching time is close to zero</td></tr>
+        <tr><td>Senior exits</td><td>Two senior directors resigned in one quarter: "no team to lead, only a queue to clear"</td></tr>
+        <tr><td>Empty bench</td><td>Only 6 of 40 critical roles have a ready-now successor</td></tr>
+        <tr><td>Quality</td><td>A major client escalation traced to AI-generated test cases nobody properly reviewed</td></tr>
+        <tr><td>Stranded juniors</td><td>Remaining freshers, many on contracts, have no mentor and no visible path to promotion</td></tr>
+        <tr><td>Women in management</td><td>Women's share of frontline and middle management fell from about 21% to about 14%</td></tr>
+        <tr><td>Engagement</td><td>Pulse-survey participation fell from about 80% to under 50%</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="diagnosis">
+    <h2>Diagnosis: what is happening inside people</h2>
+    <p>The symptoms are not a motivation problem. They are predictable human responses to a broken system, and each one points to a fix.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Lens</th><th>What it explains at Veltrix</th><th>What it implies</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Broken psychological contract</strong> (Rousseau)</td><td>The unwritten deal, learn here and grow here, was broken without anyone saying so</td><td>State a new deal openly, not just new policies</td></tr>
+        <tr><td><strong>Identity loss</strong> (social identity theory)</td><td>Senior engineers turned "AI reviewers", and team leads with no team, lost the role that defined them</td><td>New roles need a name, a purpose and visible status</td></tr>
+        <tr><td><strong>Burnout</strong> (Job Demands-Resources)</td><td>Demands rose while resources fell: bigger teams, no team leads, no time to coach</td><td>Reduce demands and restore resources together</td></tr>
+        <tr><td><strong>Survivor syndrome</strong></td><td>Those who stayed feel guilt and insecurity; many are "job hugging"</td><td>Healthy retention numbers hide disengagement</td></tr>
+        <tr><td><strong>Change fatigue</strong></td><td>Back-to-back changes with no recovery time</td><td>The fix must arrive as fewer, clearer changes</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:20px">Change fatigue shapes the fix more than any other finding. Gartner found 73% of HR leaders say employees are fatigued from change, and 74% say managers are not equipped to lead it. Any repair that feels like "one more transformation" will fail.</p>
+  </section>
+
+  <section id="hidden">
+    <h2>The hidden impact: mid-career talent and women</h2>
+    <p>The restructuring was designed as gender-neutral. Its effect was not, because it cut exactly the levels where women were already leaving.</p>
+    <div class="callout"><p>In corporate India, women are 32% of individual contributors, 20% of frontline managers and 18% of mid-management. 65% of professionals surveyed say mid-career is when women are most likely to leave, and nearly half of Indian women exit the workforce between early and mid-career, with only 27% returning.</p></div>
+    <p style="margin-top:20px">At Veltrix, three design choices made a fragile pipeline worse:</p>
+    <ol class="steps">
+      <li><strong>The first promotion disappeared.</strong> The team-lead role was where women most often made their first move into management.</li>
+      <li><strong>"Readiness" criteria penalised career breaks.</strong> Exits were chosen on recent ratings, bench time and certifications, so people on or just back from maternity leave were over-represented on the exit list.</li>
+      <li><strong>Flexibility quietly vanished.</strong> Part-time and flexible roles were among the first cut as "non-core".</li>
+    </ol>
+    <p>The mid-career cut hurt everyone. The 8-to-15-year band held the people who trained juniors, knew the clients and caught quality problems. And because global clients increasingly ask for diversity data in vendor reviews, a falling women-in-management number is now a commercial issue, not only an HR one.</p>
+  </section>
+
+  <section id="causes">
+    <h2>Root causes: why "fewer layers" became "no pipeline"</h2>
+    <ol class="steps">
+      <li><strong>Roles were cut by task, not by purpose.</strong> AI can do much of a junior's tasks. It cannot do a junior's other job: becoming a senior.</li>
+      <li><strong>Nobody owned the pipeline.</strong> Finance owned headcount, technology owned the AI rollout, and no one owned where leaders would come from in 2028.</li>
+      <li><strong>Exit criteria were never checked for bias.</strong> A neutral-looking rule had an unequal effect.</li>
+      <li><strong>The change was announced, not led.</strong> No new deal, no limit on manager load, no recovery time.</li>
+    </ol>
+  </section>
+
+  <section id="moves">
+    <h2>What I would propose: five moves</h2>
+    <p>Keep the AI gains and rebuild what the cuts removed by accident.</p>
+    <figure>
+      <img src="assets/roadmap.png" alt="Diagram: the AI-first cuts (75% fewer freshers, no team leads, 1,200 mid-career exits) lead to a three-phase plan. Stabilise, months 0 to 6: span ceiling and pod leads, exit freeze with 90-day redeployment, bias audit of 2025 exits; gate: no manager above 15 reports. Rebuild, months 6 to 15: quarterly apprentice cohorts, AI quality and coach roles, returnship and fair promotions; gate: cohort 1 retained 90% or more. Embed, months 15 to 24: pipeline KPIs on scorecards, 2 successors per key role, flexible roles as standard; target: women in management above 21%. Foundation: a Talent Pipeline Council reviews pipeline health alongside margin.">
+      <figcaption>The rollout starts with relief for managers, not a new programme. Each phase opens only when the previous gate is met.</figcaption>
+    </figure>
+
+    <h3 style="margin-top:28px">Not the old pyramid: why this is not a reversal</h3>
+    <p>The CEO will ask: <em>are we quietly rebuilding what we just removed?</em> No. The old pyramid was wide because juniors did volume work and waited on the bench. The new structure is narrower, and every tier exists for judgment, not volume.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Tier</th><th>Old Indian IT pyramid</th><th>Proposed AI-augmented structure</th></tr></thead>
+      <tbody>
+        <tr><td>Entry</td><td>Mass intake, long bench time, repetitive execution</td><td>Smaller quarterly cohorts, billable from month 4, verifying and improving AI output</td></tr>
+        <tr><td>First-line leadership</td><td>Team leads supervising about 8, mostly non-billable</td><td>Pod leads leading 5 to 6 while staying about 60% billable</td></tr>
+        <tr><td>Mid-career</td><td>Coordinators and manual testers</td><td>AI quality leads, delivery coaches and domain experts</td></tr>
+        <tr><td>Senior</td><td>Spans stretched to 20+</td><td>Leaders of 12 or fewer, accountable for client judgment and the pipeline</td></tr>
+        <tr><td>Path to first leadership role</td><td>3 to 5 years, mostly time-served</td><td>About 3 years, skills-assessed</td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:16px"><strong>The pitch to the board:</strong> keep the flatter structure and the AI productivity, and add back only the learning and coaching capacity. Total headcount stays below the 2024 level.</p>
+
+    <div class="cards" style="margin-top:28px">
+      <div class="card"><span class="tag">Move 1</span><h3>AI-augmented apprenticeships</h3><p>About 600 freshers a year in four quarterly cohorts, at most 3 per senior mentor. Shadow-billed for 3 months, then billed within pods. Checking AI output is part of the job, which builds judgment and closes the quality gap.</p></div>
+      <div class="card"><span class="tag">Move 2</span><h3>Redeploy before release</h3><p>A 90-day redeployment window before any future exit, with funded reskilling into new roles: AI quality lead, delivery coach, client domain expert.</p></div>
+      <div class="card"><span class="tag">Move 3</span><h3>Span-of-control guardrails</h3><p>Delivery manager &rarr; pod leads &rarr; associates. At most 12 direct reports, mostly pod leads. Pod leads stay about 60% billable; their coaching time is priced into the pod's blended rate.</p></div>
+      <div class="card"><span class="tag">Move 4</span><h3>A break-neutral ladder</h3><p>Decisions based on skills over the full career, an audit of people decisions by gender and leave history, flexible roles as standard, and a returnship tied to open roles.</p></div>
+      <div class="card"><span class="tag">Move 5</span><h3>A pipeline with an owner</h3><p>A Talent Pipeline Council (CHRO, COO, CFO) reviewing pipeline health every quarter alongside margin, with 2 ready-now successors for every critical role within 24 months.</p></div>
+    </div>
+  </section>
+
+  <section id="measures">
+    <h2>Measuring success</h2>
+    <p>Success means the pipeline recovers while the AI productivity gains hold (illustrative baselines).</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Metric</th><th>Today</th><th>Target in 24 months</th></tr></thead>
+      <tbody>
+        <tr><td>Critical roles with a ready-now successor</td><td>6 of 40</td><td>30 of 40</td></tr>
+        <tr><td>Average direct reports per manager</td><td>22</td><td>12 or fewer</td></tr>
+        <tr><td>Women in frontline and middle management</td><td>About 14%</td><td>Back above 21%</td></tr>
+        <tr><td>Apprentices retained and on track at 12 months</td><td>No programme</td><td>85%+ of the first two cohorts</td></tr>
+        <tr><td>Future at-risk roles redeployed instead of exited</td><td>0%</td><td>At least 50%</td></tr>
+        <tr><td>Client escalations linked to unreviewed AI output</td><td>Rising</td><td>Zero repeat incidents</td></tr>
+        <tr><td>Operating margin</td><td>Up after the cuts</td><td>Within 1 point of today</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:12px">Roadmap gates are interim milestones on the way to these targets. First apprentice promotions are expected around 36 months after joining, after this window.</p>
+  </section>
+
+  <section id="cfo">
+    <h2>The CFO's question: who pays?</h2>
+    <p>The plan costs about 1 to 1.5 points of margin in year one. The alternative is buying leaders from the market at a premium from 2028, while competitors face the same shortage.</p>
+    <ul class="clean">
+      <li><strong>A Talent Reinvestment Fund:</strong> about 15% of the 2025 restructuring savings, ring-fenced and visible to the CFO in one line.</li>
+      <li><strong>Redeployment follows the deal pipeline:</strong> skills are mapped against open roles and the next two quarters of work, and reskilling happens only where demand exists.</li>
+      <li><strong>An honest exit when there is no match:</strong> after 90 days, the exit goes ahead with outplacement support.</li>
+      <li><strong>A returnship sized to open roles:</strong> about 30 to 40 people a year, cheaper than lateral hires bought at a premium.</li>
+    </ul>
+    <h3 style="margin-top:24px">Risks I would plan for</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Risk</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>The board sees rehiring as a reversal</td><td>Frame it as building capacity; show what a missing pipeline costs</td></tr>
+        <tr><td>Apprentices cost more than they deliver in year one</td><td>Pair them on billable work; measure cost per ready successor, not cost per head</td></tr>
+        <tr><td>Managers resist "another initiative"</td><td>Lead with the wins they get first: smaller teams and pod leads</td></tr>
+        <tr><td>Break-neutral criteria seen as lowering the bar</td><td>Same skills standard, assessed over the full career; publish the criteria</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="balance">
+    <h2>A balanced view: what the AI-first decision got right</h2>
+    <p>The CEO was right about the direction and wrong about the design.</p>
+    <div class="cards">
+      <div class="card"><span class="tag">Right</span><h3>The old pyramid wasn't sustainable</h3><p>Mass hiring followed by long bench time cost money and wasted talent.</p></div>
+      <div class="card"><span class="tag">Right</span><h3>Layers slowed decisions</h3><p>Some management roles had become coordination with little coaching.</p></div>
+      <div class="card"><span class="tag">Right</span><h3>AI changes junior work</h3><p>Pretending otherwise would leave freshers doing tasks machines do better.</p></div>
+      <div class="card"><span class="tag">Wrong</span><h3>Roles aren't just tasks</h3><p>The bottom and middle of the pyramid are also where leaders are made.</p></div>
+    </div>
+    <div class="callout" style="margin-top:24px"><p><strong>The question for every leadership team going AI-first</strong> is not <em>whether</em> to change the ladder. It is <em>who rebuilds it, and for whom</em>.</p></div>
+  </section>
+
+  <section id="approach">
+    <h2>My approach</h2>
+    <p>I come to this from healthcare operations and project management (BDS, MHA, PMP), with more than eight years in consulting and startups. This case was developed by working through realistic scenarios, stress-testing each decision against the questions a CFO, COO and CHRO would ask, and grounding it in secondary research.</p>
+    <div class="skills">
+      <span>Workforce planning</span><span>Organizational design</span><span>Change management</span><span>Talent pipeline &amp; succession</span><span>Gender equity</span><span>Applied psychology</span><span>Business case</span>
+    </div>
+  </section>
+
+  <footer id="sources">
+    <p><strong>Sources:</strong>
+      <a href="https://www.businesstoday.in/technology/story/indian-its-fresher-hiring-slump-signals-structural-shift-not-just-slowdown-521374-2026-03-21">Xpheno via Business Today (2026)</a>;
+      <a href="https://www.foundit.in/career-advice/foundit-insights-tracker-july-2026/">foundit Insights Tracker (July 2026)</a>;
+      <a href="https://finance.yahoo.com/news/tcs-cut-more-12-000-091131053.html">Reuters on TCS (2025)</a>;
+      <a href="https://gulfnews.com/business/markets/why-tcss-12000-layoffs-could-backfire-badly-on-indias-top-it-giant-1.500222268">Gulf News</a>;
+      <a href="https://www.deccanchronicle.com/southern-states/telangana/women-drop-off-at-mid-management-despite-gains-at-top-1990023">Women at Work 2026 (via Deccan Chronicle)</a>;
+      <a href="https://www.businesstoday.in/latest/corporate/story/are-gccs-quietly-redrawing-the-leadership-map-for-women-in-india-519610-2026-03-08">AIMA &amp; KPMG Women Leadership Survey 2026 (via Business Today)</a>;
+      <a href="https://www.businesstoday.in/magazine/columns/story/empowering-women-powering-tech-sindhu-gangadharan-489525-2025-08-14">World Bank data (via Business Today)</a>;
+      <a href="https://weforum.org/stories/2026/03/how-ai-is-changing-the-nature-of-entry-level-work">World Economic Forum (2026)</a>;
+      <a href="https://www.shrm.org/in/topics-tools/news/change-fatigue-isnt-volume-problem-its-direction-problem">SHRM on Gartner change fatigue data (2026)</a>;
+      <a href="https://ibm.com/think/news/entry-level-roles-get-reset-ai">IBM</a>;
+      frameworks: Rousseau (psychological contract), Tajfel &amp; Turner (social identity), Bakker &amp; Demerouti (Job Demands-Resources), Bridges (transitions).
+    </p>
+    <p>&copy; Dr. Akanksha Gupta</p>
+  </footer>
+</div>
+  <script data-goatcounter="https://akanksha-gupta-07.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
